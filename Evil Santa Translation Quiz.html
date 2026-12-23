@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Операция «Злой Санта» – квиз по Основам перевода (30 вопросов)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f6f8fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #dbe3ee;
+      --crimson: #9b1c1c;
+      --crimson-soft: #fef2f2;
+      --crimson-border: #fecaca;
+      --pine: #166534;
+      --pine-soft: #f0fdf4;
+      --pine-border: #bbf7d0;
+      --gold: #92400e;
+      --gold-soft: #fffbeb;
+      --gold-border: #fde68a;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Overpass', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(155, 28, 28, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 90%, rgba(22, 101, 52, 0.07), transparent 40%),
+        var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 18px 36px;
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--crimson);
+    }
+
+    .brand-badge {
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      color: var(--crimson);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .stat-pill.score {
+      background: var(--pine-soft);
+      border-color: var(--pine-border);
+      color: var(--pine);
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+      border-color: #cbd5e1;
+    }
+
+    .icon-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), #dc2626);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Quick question navigator strip */
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      justify-content: center;
+    }
+
+    .nav-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-dot:hover {
+      border-color: #94a3b8;
+      transform: translateY(-1px);
+    }
+
+    .nav-dot.is-current {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 2px rgba(155, 28, 28, 0.18);
+      color: var(--crimson);
+      background: #ffffff;
+    }
+
+    .nav-dot.is-ok {
+      background: var(--pine-soft);
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    .nav-dot.is-bad {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .nav-dot.is-rev {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .start-screen {
+      text-align: center;
+      padding: 40px 28px;
+    }
+
+    .start-emoji {
+      font-size: 3.4rem;
+      margin-bottom: 12px;
+    }
+
+    .start-title {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+
+    .start-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 26px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      max-width: 700px;
+      margin: 0 auto 28px;
+      text-align: left;
+    }
+
+    .meta-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .meta-box strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-box span {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .primary-btn {
+      background: var(--crimson);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 26px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(155, 28, 28, 0.22);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .primary-btn:hover:not(:disabled) {
+      background: #7f1d1d;
+      transform: translateY(-1px);
+    }
+
+    .secondary-btn {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .secondary-btn:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .secondary-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .q-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      color: var(--crimson);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .timer-badge.urgent {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-border);
+      color: var(--crimson);
+    }
+
+    .story-context {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .translation-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--crimson);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lang-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: clamp(1.12rem, 2vw, 1.34rem);
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .lang-pill {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .lang-ru {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .lang-en {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .hl {
+      background: #fef3c7;
+      color: #7c2d12;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    .question-prompt {
+      font-size: clamp(1.12rem, 1.9vw, 1.26rem);
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 22px 18px;
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-family: inherit;
+      font-size: clamp(0.98rem, 1.55vw, 1.12rem);
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #94a3b8;
+      background: #f8fafc;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .opt-0 .opt-letter { background: #dc2626; }
+    .opt-1 .opt-letter { background: #2563eb; }
+    .opt-2 .opt-letter { background: #d97706; }
+    .opt-3 .opt-letter { background: #16a34a; }
+
+    .option-btn.correct {
+      background: var(--pine-soft);
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    .option-btn.wrong {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.48;
+    }
+
+    .feedback-box {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      display: none;
+      font-size: 1.02rem;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--pine-soft);
+      border-color: var(--pine-border);
+      color: #14532d;
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-border);
+      color: #7f1d1d;
+    }
+
+    .feedback-box.is-reveal {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: #78350f;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .quiz-footer {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .kbd-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    .results-screen {
+      text-align: center;
+    }
+
+    .final-score {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800;
+      color: var(--crimson);
+      margin: 8px 0;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      background: var(--pine-soft);
+      border: 1px solid var(--pine-border);
+      color: var(--pine);
+      font-weight: 800;
+      font-size: 1.08rem;
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .review-list {
+      text-align: left;
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      font-size: 0.96rem;
+    }
+
+    .review-item.ok {
+      border-left: 4px solid var(--pine);
+    }
+
+    .review-item.bad {
+      border-left: 4px solid var(--crimson);
+    }
+
+    .review-item.skipped {
+      border-left: 4px solid #94a3b8;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span>Операция «Злой Санта»</span>
+        <span class="brand-badge">Основы перевода RU → EN</span>
+      </div>
+      <div class="controls">
+        <span class="stat-pill" id="progress-pill">Вопрос 0 / 30</span>
+        <span class="stat-pill score" id="score-pill">Счет: 0</span>
+        <button class="icon-btn" id="timer-toggle" type="button" title="Включить или выключить таймер (30 сек)">Таймер: выкл</button>
+        <button class="icon-btn" id="sound-toggle" type="button" title="Звуковые эффекты">Звук: вкл</button>
+        <button class="icon-btn" id="fullscreen-btn" type="button" title="На весь экран (F)">Полный экран</button>
+      </div>
+    </header>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <nav class="nav-strip hidden" id="nav-strip" aria-label="Навигация по вопросам"></nav>
+
+    <main class="card start-screen" id="start-screen">
+      <div class="start-emoji" aria-hidden="true">🎅</div>
+      <h1 class="start-title">Операция «Злой Санта»</h1>
+      <p class="start-subtitle">
+        Интерактивный квиз-история для финального занятия по дисциплине "Основы перевода". Have fun!
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <strong>Формат</strong>
+          <span>30 вопросов (multiple choice)</span>
+        </div>
+        <div class="meta-box">
+          <strong>Навигация</strong>
+          <span>← / → и панель 1–30</span>
+        </div>
+        <div class="meta-box">
+          <strong>Клавиши на паре</strong>
+          <span>1–4 – ответ, ← / → – листать, F – экран</span>
+        </div>
+      </div>
+
+      <button class="primary-btn" id="start-btn" type="button">Начать квиз</button>
+    </main>
+
+    <section class="card hidden" id="quiz-screen">
+      <div class="q-header">
+        <span class="q-tag" id="q-tag">Эпизод 1 из 30</span>
+        <span class="timer-badge hidden" id="timer-badge">⏱ 30 с</span>
+      </div>
+
+      <p class="story-context" id="story-context"></p>
+
+      <div class="translation-box">
+        <div class="lang-row">
+          <span class="lang-pill lang-ru">RU</span>
+          <span id="ru-text"></span>
+        </div>
+        <div class="lang-row">
+          <span class="lang-pill lang-en">EN</span>
+          <span id="en-text"></span>
+        </div>
+      </div>
+
+      <h2 class="question-prompt" id="question-prompt"></h2>
+
+      <div class="options-grid" id="options-grid"></div>
+
+      <div class="feedback-box" id="feedback-box">
+        <div class="feedback-title" id="feedback-title"></div>
+        <div id="feedback-text"></div>
+      </div>
+
+      <div class="quiz-footer">
+        <div class="nav-group">
+          <button class="secondary-btn" id="prev-btn" type="button">← Назад</button>
+          <button class="secondary-btn" id="reveal-btn" type="button">Показать ответ</button>
+        </div>
+        <div class="nav-group">
+          <button class="secondary-btn" id="finish-btn" type="button">Итоги</button>
+          <button class="primary-btn" id="next-btn" type="button">Далее →</button>
+        </div>
+      </div>
+      <div class="kbd-hint">Клавиши: ← / → – перелистывать вопросы, 1–4 – выбрать вариант</div>
+    </section>
+
+    <section class="card results-screen hidden" id="results-screen">
+      <div class="start-emoji" id="result-emoji" aria-hidden="true">🎄</div>
+      <h1 class="start-title">Квиз завершен</h1>
+      <div class="final-score" id="final-score">0 / 30</div>
+      <div class="rank-badge" id="rank-badge">Результат</div>
+      <p class="start-subtitle" id="result-summary"></p>
+
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <button class="secondary-btn" id="back-to-quiz-btn" type="button">← Вернуться к вопросам</button>
+        <button class="primary-btn" id="restart-btn" type="button">Пройти еще раз</button>
+        <button class="secondary-btn" id="toggle-review-btn" type="button">Показать разбор ответов</button>
+      </div>
+
+      <div class="review-list hidden" id="review-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        context: "1 декабря. Злой Санта сидит в темном кабинете и пьет остывший какао.",
+        ru: "«Он решил приготовить <span class='hl'>ужин</span> в полной темноте».",
+        en: "“He decided to cook his <span class='hl'>meal</span> in total darkness.”",
+        prompt: "Какой прием использован при переводе выделенного слова?",
+        options: ["Конкретизация", "Генерализация", "Компрессия", "Калькирование"],
+        answer: 1,
+        explanation: "Генерализация – замена единицы с более узким значением («ужин») на единицу с более широким значением (meal)."
+      },
+      {
+        context: "В спешке Санта задевает край стола с бумагами.",
+        ru: "«Он споткнулся о мешок и ушиб <span class='hl'>палец</span>».",
+        en: "“He tripped over the sack and hurt his <span class='hl'>toe</span>.”",
+        prompt: "Какой прием применен?",
+        options: ["Генерализация", "Метонимический перевод", "Конкретизация", "Опущение"],
+        answer: 2,
+        explanation: "Конкретизация – замена слова с широкой семантикой («палец») более узким соответствием по контексту (toe, а не finger)."
+      },
+      {
+        context: "Санта хочет отменить Рождество, чтобы улететь на море, но профсоюз эльфов против.",
+        ru: "«Простите, <span class='hl'>не подскажете</span>, когда у нас отпуск?»",
+        en: "“Excuse me, <span class='hl'>do you know</span> when our vacation is?”",
+        prompt: "Какой прием использован?",
+        options: ["Антонимический перевод", "Смысловое развитие", "Целостное преобразование", "Компрессия"],
+        answer: 0,
+        explanation: "Антонимический перевод – замена отрицательной конструкции оригинала («не подскажете») утвердительной в переводе (do you know)."
+      },
+      {
+        context: "Эльфы вешают на дверь мастерской строгую табличку, чтобы Санта не сбежал.",
+        ru: "«<span class='hl'>Посторонним вход воспрещен</span>».",
+        en: "“<span class='hl'>No trespassing</span>.”",
+        prompt: "Какой прием применен?",
+        options: ["Калькирование", "Описательный перевод", "Целостное преобразование", "Антонимический перевод"],
+        answer: 2,
+        explanation: "Целостное преобразование – передача общего прагматического смысла предупредительной надписи целиком, а не по отдельным словам."
+      },
+      {
+        context: "Санта пытается уговорить эльфов, расписывая ужасы зимы, но они не верят.",
+        ru: "«Мы собирались подписать петицию, но <span class='hl'>потом передумали</span>».",
+        en: "“We were going to sign the petition, but <span class='hl'>thought better of it</span>.”",
+        prompt: "Какой прием использован?",
+        options: ["Смысловое развитие", "Генерализация", "Замена частей речи", "Деметафоризация"],
+        answer: 0,
+        explanation: "Смысловое развитие (модуляция) – перефразирование фрагмента с сохранением логической и семантической связи с оригиналом."
+      },
+      {
+        context: "Санта рассчитывает бюджет мастерской и показывает эльфам новый план экономии.",
+        ru: "«Отмена праздника – это очень <span class='hl'>экономичный проект</span>».",
+        en: "“Canceling the holiday is a very <span class='hl'>cost-efficient project</span>.”",
+        prompt: "Какой принцип перевода свободных словосочетаний соблюден?",
+        options: ["Метонимический перевод", "Семантическое согласование", "Компрессия", "Калькирование"],
+        answer: 1,
+        explanation: "Семантическое согласование – подбор сочетаемого слова в языке перевода (cost-efficient вместо буквального economical для проекта)."
+      },
+      {
+        context: "Санта решает подкупить эльфов и хвалит повара мастерской.",
+        ru: "«Наш эльф <span class='hl'>великолепно готовит</span>».",
+        en: "“Our elf <span class='hl'>is an excellent cook</span>.”",
+        prompt: "Какой прием применен?",
+        options: ["Компрессия", "Перераспределение семантических компонентов", "Метонимический перевод", "Конкретизация"],
+        answer: 1,
+        explanation: "Перераспределение семантических компонентов – передача сочетания «наречие + глагол» конструкцией «прилагательное + существительное»."
+      },
+      {
+        context: "В отчете для профсоюза Санта жалуется на нехватку персонала.",
+        ru: "«Сколько еще <span class='hl'>работников</span> нам нужно, чтобы упаковать подарки?»",
+        en: "“How many extra <span class='hl'>hands</span> will we need to wrap the gifts?”",
+        prompt: "Какой прием использован?",
+        options: ["Генерализация", "Фразеологический аналог", "Метонимический перевод", "Описательный перевод"],
+        answer: 2,
+        explanation: "Метонимический перевод – замена понятия по смежности (отношение «часть – целое»: работники → hands)."
+      },
+      {
+        context: "Санта пугает эльфов мрачными прогнозами, но те лишь смеются.",
+        ru: "«Ни одно из <span class='hl'>предсказаний о том, что наступит конец света</span>, не сбылось».",
+        en: "“None of the <span class='hl'>end-of-world predictions</span> has ever come true.”",
+        prompt: "Какой прием применен?",
+        options: ["Компрессия", "Опущение", "Калькирование", "Смысловое развитие"],
+        answer: 0,
+        explanation: "Компрессия – сокращение объема высказывания за счет многочленной атрибутивной конструкции (stone wall construction)."
+      },
+      {
+        context: "На собрании Санта настаивает, что вопрос его отпуска нельзя откладывать.",
+        ru: "«Для меня это самая <span class='hl'>актуальная проблема</span> года».",
+        en: "“For me, this is the most <span class='hl'>urgent problem</span> of the year.”",
+        prompt: "Какую переводческую трудность удалось преодолеть?",
+        options: [
+          "Перевод реалии",
+          "Преодоление «ложных друзей переводчика»",
+          "Перевод неологизма",
+          "Снижение экспрессивности"
+        ],
+        answer: 1,
+        explanation: "«Актуальный» и actual – «ложные друзья переводчика». В этом контексте правильное соответствие – urgent / relevant."
+      },
+      {
+        context: "Эльфы качают головой: Санта давно перестал бороться с усталостью.",
+        ru: "«Ты просто перестал <span class='hl'>плыть по течению</span>».",
+        en: "“You have simply stopped <span class='hl'>swimming with the tide</span>.”",
+        prompt: "Какой способ перевода фразеологизма использован?",
+        options: ["Описательный перевод", "Антонимический перевод", "Калькирование", "Конкретизация"],
+        answer: 2,
+        explanation: "Калькирование фразеологизма – дословный перевод, образность которого легко и естественно воспринимается в английском языке."
+      },
+      {
+        context: "Тогда Санта зовет в кабинет профессора Мороза, чтобы тот написал научную статью против Рождества.",
+        ru: "«<span class='hl'>Милости прошу к нашему шалашу!</span>»",
+        en: "“<span class='hl'>Welcome to our house!</span>”",
+        prompt: "Какой способ перевода фразеологизма применен?",
+        options: ["Описательный перевод", "Фразеологический эквивалент", "Калькирование", "Транскрипция"],
+        answer: 0,
+        explanation: "Описательный перевод – передача смысла фразеологизма с помощью свободного нейтрального словосочетания."
+      },
+      {
+        context: "Профессор Мороз начинает работу над статьей и обсуждает с Сантой структуру.",
+        ru: "«<span class='hl'>В статье рассматриваются</span> расходы на корм для оленей».",
+        en: "“<span class='hl'>The article deals with</span> reindeer food expenses.”",
+        prompt: "Какой грамматический прием использован для передачи актуального членения?",
+        options: [
+          "Использование эмфатической конструкции",
+          "Инверсия",
+          "Преобразование косвенного члена в подлежащее",
+          "Развертывание редуцированного предиката"
+        ],
+        answer: 2,
+        explanation: "Чтобы сохранить тему в начале предложения, русское обстоятельство («в статье») преобразовано в английское подлежащее (The article)."
+      },
+      {
+        context: "Профессор Мороз пишет сухо и научно, но эльфы сразу замечают подвох.",
+        ru: "«<span class='hl'>Выдвижение требований</span> об отмене праздника вызвало споры».",
+        en: "“<span class='hl'>Claims</span> to cancel the holiday caused arguments.”",
+        prompt: "Какой прием применен к отглагольному существительному «выдвижение»?",
+        options: ["Замена на инфинитив", "Опущение", "Замена на герундий", "Компрессия"],
+        answer: 1,
+        explanation: "Опущение семантически «пустого» отглагольного существительного («выдвижение»), не имеющего самостоятельного значения без объекта."
+      },
+      {
+        context: "Чтобы избежать утечки, Санта усиливает охрану кабинета профессора.",
+        ru: "«Санта принял меры <span class='hl'>по обеспечению</span> полной тишины».",
+        en: "“Santa took action <span class='hl'>to ensure</span> complete silence.”",
+        prompt: "Какой прием применен к отглагольному существительному?",
+        options: [
+          "Опущение отглагольного существительного",
+          "Замена на герундий",
+          "Замена отглагольного существительного на инфинитив",
+          "Метонимический перевод"
+        ],
+        answer: 2,
+        explanation: "Замена русского отглагольного существительного в функции определения/обстоятельства («по обеспечению») на английский инфинитив (to ensure)."
+      },
+      {
+        context: "Профессор пытается объяснить эльфам свои формулы, но его сложные термины им непонятны.",
+        ru: "«Для нас это <span class='hl'>китайская грамота</span>».",
+        en: "“It’s all <span class='hl'>Greek to me</span>.”",
+        prompt: "Какой способ перевода фразеологизма использован?",
+        options: ["Фразеологический эквивалент", "Фразеологический аналог", "Калькирование", "Описательный перевод"],
+        answer: 1,
+        explanation: "Фразеологический аналог – подбор идиомы в языке перевода с тем же значением, но на основе другого образа (китайский → греческий)."
+      },
+      {
+        context: "Санта в ярости обвиняет в провале презентации бедного эльфа Тоби.",
+        ru: "«Они назначили меня <span class='hl'>козлом отпущения</span>».",
+        en: "“They’ve made a <span class='hl'>scapegoat</span> of me.”",
+        prompt: "Какой способ перевода фразеологизма применен?",
+        options: ["Фразеологический эквивалент", "Фразеологический аналог", "Описательный перевод", "Антонимический перевод"],
+        answer: 0,
+        explanation: "Фразеологический эквивалент – библейский фразеологизм, полностью совпадающий по смыслу и образу в обоих языках."
+      },
+      {
+        context: "Профсоюз замечает, что Санта просто устал от постоянных просьб со всего мира.",
+        ru: "«У Санты постоянно <span class='hl'>просят</span> подарки».",
+        en: "“Santa <span class='hl'>is always being asked</span> for gifts.”",
+        prompt: "Какой прием использован для передачи неопределенно-личного предложения?",
+        options: [
+          "Использование страдательного залога",
+          "Инверсия",
+          "Антонимический перевод",
+          "Компрессия"
+        ],
+        answer: 0,
+        explanation: "Русские неопределенно-личные предложения с глаголом в 3-м лице множественного числа («просят») часто передаются английским Passive Voice."
+      },
+      {
+        context: "Эльфы прямо спрашивают Санту, почему он так упорно саботирует праздник.",
+        ru: "«На самом деле его беспокоит <span class='hl'>именно отпуск</span>».",
+        en: "“<span class='hl'>It is the vacation that</span> he is really worrying about.”",
+        prompt: "Какой прием использован для выделения ремы (новой информации)?",
+        options: [
+          "Инверсия",
+          "Эмфатическая конструкция it is ... that",
+          "Конструкция there + verb",
+          "Эмфатический глагол do"
+        ],
+        answer: 1,
+        explanation: "Конструкция it is ... that (cleft sentence) позволяет выделить логический центр высказывания (рему) без нарушения порядка слов."
+      },
+      {
+        context: "Перед голосованием эльфы устраивают онлайн-собрание с филиалами в других странах.",
+        ru: "«После голосования у нас запланирована <span class='hl'>зум-вечеринка</span>».",
+        en: "“After the vote, we have a <span class='hl'>zoom-party</span> scheduled.”",
+        prompt: "Какой способ перевода неологизма использован?",
+        options: ["Описательный перевод", "Калькирование", "Транслитерация с пояснением", "Функциональный аналог"],
+        answer: 1,
+        explanation: "Калькирование неологизма – замена составных частей нового слова их лексическими соответствиями с восстановлением английской основы."
+      },
+      {
+        context: "Профсоюз голосует против отмены праздника. 24 декабря Санта загружает сани и заходит перекусить.",
+        ru: "«Он решил угоститься <span class='hl'>блинами</span> перед вылетом».",
+        en: "“He decided to have some <span class='hl'>pancakes</span> before takeoff.”",
+        prompt: "Какой прием передачи реалии использован?",
+        options: ["Транскрипция", "Калькирование", "Функциональный аналог", "Описательный перевод"],
+        answer: 2,
+        explanation: "Функциональный аналог – замена национальной реалии на предмет культуры языка перевода со схожим назначением и свойствами."
+      },
+      {
+        context: "На столе рядом с какао стоит еще одно традиционное блюдо от эльфов.",
+        ru: "«Санта налил себе тарелку горячего <span class='hl'>борща</span>».",
+        en: "“Santa poured himself a bowl of hot <span class='hl'>borshch</span>.”",
+        prompt: "Какой прием передачи реалии применен?",
+        options: ["Транскрипция / транслитерация", "Функциональный аналог", "Калькирование", "Описательный перевод"],
+        answer: 0,
+        explanation: "Транскрипция / транслитерация – передача звучания и графической формы реалии, уже закрепившейся в английском языке."
+      },
+      {
+        context: "По пути Санта вспоминает, как весь год заставлял эльфов бесплатно убирать снег по выходным.",
+        ru: "«Завтра всех ждет обязательный <span class='hl'>субботник</span>».",
+        en: "“Tomorrow everyone has a <span class='hl'>voluntary clean-up Saturday</span>.”",
+        prompt: "Какой прием передачи реалии использован?",
+        options: ["Транскрипция", "Калькирование", "Функциональный аналог", "Описательный перевод"],
+        answer: 3,
+        explanation: "Описательный перевод – раскрытие значения безэквивалентной реалии с помощью развернутого словосочетания."
+      },
+      {
+        context: "Сани приземляются на первой заснеженной крыше, и Санта готовится к краже печенья.",
+        ru: "«<span class='hl'>Выходя на крышу</span>, он почувствовал волнение».",
+        en: "“<span class='hl'>While he was walking onto the roof</span>, he felt nervous.”",
+        prompt: "Какой грамматический прием применен к деепричастному обороту?",
+        options: [
+          "Внутреннее членение предложения (замена придаточным)",
+          "Компрессия",
+          "Опущение",
+          "Инверсия"
+        ],
+        answer: 0,
+        explanation: "Русские деепричастия и причастия при переводе на английский часто передаются с помощью придаточных предложений (внутреннее членение)."
+      },
+      {
+        context: "Внезапно на крыше появляется местный мэр в пижаме, который следит за порядком.",
+        ru: "«<span class='hl'>Пожилые</span> жители города уже спят».",
+        en: "“<span class='hl'>Senior citizens</span> are already asleep.”",
+        prompt: "Какой социокультурный прием применен?",
+        options: ["Генерализация", "Политкорректная замена (эвфемизация)", "Калькирование", "Функциональный аналог"],
+        answer: 1,
+        explanation: "Политкорректная замена – использование нейтрального эвфемизма (senior citizens вместо old people / pensioners)."
+      },
+      {
+        context: "Услышав угрозы мэра, Санта лишь самодовольно ухмыляется.",
+        ru: "«Злой Санта <span class='hl'>тихо рассмеялся</span>».",
+        en: "“Evil Santa <span class='hl'>gave a soft laugh</span>.”",
+        prompt: "Какой прием замены частей речи использован?",
+        options: [
+          "Использование устойчивого глагольного сочетания",
+          "Антонимический перевод",
+          "Опущение",
+          "Компрессия"
+        ],
+        answer: 0,
+        explanation: "Замена русского глагола с наречием устойчивым английским глагольно-именным сочетанием типа give a laugh / have a look."
+      },
+      {
+        context: "Санта спускается в дом, но замечает, что эльф Тоби спрятался в санях и все видит.",
+        ru: "«<span class='hl'>Я был рад приезду</span> помощника, – соврал Санта».",
+        en: "“I was happy <span class='hl'>when the helper arrived</span>,” Santa lied.",
+        prompt: "Какой прием использован при переводе отглагольного существительного?",
+        options: ["Замена на герундий", "Опущение", "Развертывание редуцированного предиката", "Компрессия"],
+        answer: 2,
+        explanation: "Развертывание редуцированного предиката – преобразование именного словосочетания («приезду помощника») в придаточное предложение."
+      },
+      {
+        context: "Убегая от проснувшихся детей, Санта роняет мешок, и подарки разлетаются по всему городу.",
+        ru: "«Он <span class='hl'>вложил душу</span>, чтобы испортить праздник, но все пошло не так».",
+        en: "“He <span class='hl'>made a considerable effort</span> to ruin the holiday, but everything went wrong.”",
+        prompt: "Какой прием перевода метафоры использован?",
+        options: ["Полный перевод", "Деметафоризация", "Замена на уровне морфологии", "Компенсация"],
+        answer: 1,
+        explanation: "Деметафоризация – отказ от метафоры оригинала («вложил душу») и замена ее неметафорическим высказыванием."
+      },
+      {
+        context: "На следующее утро местная газета с восторгом пишет о щедром Санте, а переводчик адаптирует статью.",
+        ru: "«Опять власти предлагают жителям разные <span class='hl'>плюшки</span> к празднику».",
+        en: "“Once again, officials offer various <span class='hl'>benefits</span> for the holiday.”",
+        prompt: "Какой стилистический прием применен?",
+        options: [
+          "Снижение экспрессивности (нейтрализация)",
+          "Расширение (экспликация)",
+          "Антонимический перевод",
+          "Компенсация"
+        ],
+        answer: 0,
+        explanation: "Снижение экспрессивности – замена разговорного маркированного слова («плюшки») нейтральным общеупотребительным (benefits)."
+      },
+      {
+        context: "Проходит ровно год. 1 декабря Злой Санта снова сидит в темном кабинете, листает книгу и планирует новый саботаж.",
+        ru: "«На столе лежала книга, которую написал <span class='hl'>Лев Толстой</span>».",
+        en: "“On the desk lay a book written by <span class='hl'>Leo Tolstoy</span>.”",
+        prompt: "Какой способ передачи имени собственного использован?",
+        options: ["Практическая транскрипция", "Калькирование", "Традиционное соответствие", "Описательный перевод"],
+        answer: 2,
+        explanation: "Традиционное соответствие – закрепленный в английской культурной традиции вариант имени известного писателя (Leo Tolstoy, а не Lev Tolstoi)."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let currentIndex = 0;
+    let timerEnabled = false;
+    let soundEnabled = true;
+    let timerInterval = null;
+    let timeLeft = 30;
+    let questionStates = [];
+
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultsScreen = document.getElementById("results-screen");
+    const navStrip = document.getElementById("nav-strip");
+
+    const progressPill = document.getElementById("progress-pill");
+    const scorePill = document.getElementById("score-pill");
+    const progressFill = document.getElementById("progress-fill");
+    const timerToggle = document.getElementById("timer-toggle");
+    const soundToggle = document.getElementById("sound-toggle");
+    const fullscreenBtn = document.getElementById("fullscreen-btn");
+
+    const qTag = document.getElementById("q-tag");
+    const timerBadge = document.getElementById("timer-badge");
+    const storyContext = document.getElementById("story-context");
+    const ruText = document.getElementById("ru-text");
+    const enText = document.getElementById("en-text");
+    const questionPrompt = document.getElementById("question-prompt");
+    const optionsGrid = document.getElementById("options-grid");
+    const feedbackBox = document.getElementById("feedback-box");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const feedbackText = document.getElementById("feedback-text");
+    const prevBtn = document.getElementById("prev-btn");
+    const revealBtn = document.getElementById("reveal-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const finishBtn = document.getElementById("finish-btn");
+
+    const finalScore = document.getElementById("final-score");
+    const rankBadge = document.getElementById("rank-badge");
+    const resultEmoji = document.getElementById("result-emoji");
+    const resultSummary = document.getElementById("result-summary");
+    const reviewList = document.getElementById("review-list");
+    const toggleReviewBtn = document.getElementById("toggle-review-btn");
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.setValueAtTime(210, now + 0.1);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      const state = questionStates[currentIndex];
+      if (!timerEnabled || state.status !== "unanswered") {
+        timerBadge.classList.add("hidden");
+        return;
+      }
+      timeLeft = 30;
+      timerBadge.textContent = `⏱ ${timeLeft} с`;
+      timerBadge.classList.remove("hidden", "urgent");
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerBadge.textContent = `⏱ ${timeLeft} с`;
+        if (timeLeft <= 8) timerBadge.classList.add("urgent");
+        if (timeLeft <= 0) {
+          stopTimer();
+          if (questionStates[currentIndex].status === "unanswered") {
+            revealAnswer(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function getScore() {
+      return questionStates.filter((s) => s.status === "answered" && s.isRight).length;
+    }
+
+    function updateScoreUI() {
+      scorePill.textContent = `Счет: ${getScore()}`;
+    }
+
+    function renderNavStrip() {
+      navStrip.innerHTML = "";
+      questions.forEach((_, idx) => {
+        const st = questionStates[idx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-dot";
+        btn.textContent = idx + 1;
+        btn.title = `Перейти к вопросу ${idx + 1}`;
+        if (idx === currentIndex) btn.classList.add("is-current");
+        if (st.status === "answered") {
+          btn.classList.add(st.isRight ? "is-ok" : "is-bad");
+        } else if (st.status === "revealed") {
+          btn.classList.add("is-rev");
+        }
+        btn.addEventListener("click", () => goToQuestion(idx));
+        navStrip.appendChild(btn);
+      });
+    }
+
+    function startQuiz() {
+      currentIndex = 0;
+      questionStates = questions.map(() => ({
+        status: "unanswered",
+        chosenIdx: null,
+        isRight: false,
+        fromTimeout: false
+      }));
+      updateScoreUI();
+      startScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      navStrip.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function goToQuestion(index) {
+      if (index < 0 || index >= questions.length) return;
+      stopTimer();
+      currentIndex = index;
+      resultsScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      navStrip.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      const st = questionStates[currentIndex];
+
+      progressPill.textContent = `Вопрос ${currentIndex + 1} / ${questions.length}`;
+      progressFill.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+      qTag.textContent = `Эпизод ${currentIndex + 1} из ${questions.length}`;
+      storyContext.textContent = q.context;
+      ruText.innerHTML = q.ru;
+      enText.innerHTML = q.en;
+      questionPrompt.textContent = q.prompt;
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.textContent = currentIndex === questions.length - 1 ? "Итоги →" : "Далее →";
+      revealBtn.classList.toggle("hidden", st.status !== "unanswered");
+
+      optionsGrid.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `option-btn opt-${idx}`;
+        btn.innerHTML = `<span class="opt-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+
+        if (st.status === "unanswered") {
+          btn.addEventListener("click", () => selectOption(idx));
+        } else {
+          btn.disabled = true;
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+          } else if (st.status === "answered" && idx === st.chosenIdx) {
+            btn.classList.add("wrong");
+          } else {
+            btn.classList.add("dimmed");
+          }
+        }
+        optionsGrid.appendChild(btn);
+      });
+
+      if (st.status === "unanswered") {
+        feedbackBox.className = "feedback-box";
+      } else if (st.status === "answered") {
+        if (st.isRight) {
+          feedbackBox.className = "feedback-box show is-correct";
+          feedbackTitle.textContent = "Верно!";
+        } else {
+          feedbackBox.className = "feedback-box show is-wrong";
+          feedbackTitle.textContent = `Не совсем. Правильный ответ: ${LETTERS[q.answer]}) ${q.options[q.answer]}`;
+        }
+        feedbackText.textContent = q.explanation;
+      } else if (st.status === "revealed") {
+        feedbackBox.className = "feedback-box show is-reveal";
+        feedbackTitle.textContent = st.fromTimeout
+          ? `Время вышло. Правильный ответ: ${LETTERS[q.answer]}) ${q.options[q.answer]}`
+          : `Ключ: ${LETTERS[q.answer]}) ${q.options[q.answer]}`;
+        feedbackText.textContent = q.explanation;
+      }
+
+      renderNavStrip();
+      startTimer();
+    }
+
+    function selectOption(chosenIdx) {
+      const st = questionStates[currentIndex];
+      if (st.status !== "unanswered") return;
+      stopTimer();
+
+      const q = questions[currentIndex];
+      const isRight = chosenIdx === q.answer;
+
+      st.status = "answered";
+      st.chosenIdx = chosenIdx;
+      st.isRight = isRight;
+
+      updateScoreUI();
+      playTone(isRight ? "correct" : "wrong");
+      renderQuestion();
+    }
+
+    function revealAnswer(fromTimeout = false) {
+      const st = questionStates[currentIndex];
+      if (st.status !== "unanswered") return;
+      stopTimer();
+
+      st.status = "revealed";
+      st.fromTimeout = fromTimeout;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        goToQuestion(currentIndex + 1);
+      } else {
+        showResults();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        goToQuestion(currentIndex - 1);
+      }
+    }
+
+    function showResults() {
+      stopTimer();
+      quizScreen.classList.add("hidden");
+      navStrip.classList.add("hidden");
+      resultsScreen.classList.remove("hidden");
+      progressFill.style.width = "100%";
+
+      const score = getScore();
+      const answeredCount = questionStates.filter((s) => s.status !== "unanswered").length;
+      finalScore.textContent = `${score} / ${questions.length}`;
+      const ratio = score / questions.length;
+
+      if (ratio >= 0.85) {
+        resultEmoji.textContent = "🏆";
+        rankBadge.textContent = "Гроссмейстер перевода";
+        resultSummary.textContent = "Злой Санта повержен! Профсоюз эльфов может спать спокойно: вы уверенно узнаете лексические, грамматические и стилистические приемы.";
+        launchConfetti();
+      } else if (ratio >= 0.65) {
+        resultEmoji.textContent = "🎄";
+        rankBadge.textContent = "Надежный переводчик";
+        resultSummary.textContent = "Отличный результат! Большинство приемов определено точно, а сложные случаи можно быстро разобрать ниже.";
+        launchConfetti();
+      } else {
+        resultEmoji.textContent = "🎅";
+        rankBadge.textContent = answeredCount < questions.length
+          ? `Открыто вопросов: ${answeredCount} из ${questions.length}`
+          : "Злой Санта пока лидирует";
+        resultSummary.textContent = "Можно вернуться к пропущенным вопросам, посмотреть разбор ответов ниже или начать заново.";
+      }
+
+      reviewList.innerHTML = "";
+      reviewList.classList.add("hidden");
+      toggleReviewBtn.textContent = "Показать разбор ответов";
+
+      questions.forEach((q, idx) => {
+        const st = questionStates[idx];
+        const div = document.createElement("div");
+        let statusClass = "skipped";
+        let statusText = "пропущен";
+        if (st.status === "answered") {
+          statusClass = st.isRight ? "ok" : "bad";
+          statusText = st.isRight ? "верно" : `выбрано – ${q.options[st.chosenIdx]}`;
+        } else if (st.status === "revealed") {
+          statusClass = "bad";
+          statusText = st.fromTimeout ? "время вышло" : "ответ открыт преподавателем";
+        }
+        div.className = `review-item ${statusClass}`;
+        div.innerHTML = `
+          <div><strong>Вопрос ${idx + 1}:</strong> ${statusText} | <strong>Ключ:</strong> ${q.options[q.answer]}</div>
+          <div style="color: #475569; margin-top: 4px;">${q.explanation}</div>
+        `;
+        reviewList.appendChild(div);
+      });
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#9b1c1c", "#166534", "#d97706", "#2563eb", "#dc2626"];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.6,
+        w: 7 + Math.random() * 6,
+        h: 10 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.5 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 2.4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.16
+      }));
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 150) {
+          requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      tick();
+    }
+
+    document.getElementById("start-btn").addEventListener("click", startQuiz);
+    document.getElementById("restart-btn").addEventListener("click", startQuiz);
+    document.getElementById("back-to-quiz-btn").addEventListener("click", () => goToQuestion(currentIndex));
+    prevBtn.addEventListener("click", prevQuestion);
+    nextBtn.addEventListener("click", nextQuestion);
+    revealBtn.addEventListener("click", () => revealAnswer(false));
+    finishBtn.addEventListener("click", showResults);
+
+    toggleReviewBtn.addEventListener("click", () => {
+      const hidden = reviewList.classList.toggle("hidden");
+      toggleReviewBtn.textContent = hidden ? "Показать разбор ответов" : "Скрыть разбор ответов";
+    });
+
+    timerToggle.addEventListener("click", () => {
+      timerEnabled = !timerEnabled;
+      timerToggle.textContent = `Таймер: ${timerEnabled ? "30 с" : "выкл"}`;
+      timerToggle.classList.toggle("active", timerEnabled);
+      if (!quizScreen.classList.contains("hidden")) {
+        startTimer();
+      }
+    });
+
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.textContent = `Звук: ${soundEnabled ? "вкл" : "выкл"}`;
+    });
+
+    fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "f" || e.key === "F" || e.key === "а" || e.key === "А") {
+        if (!e.ctrlKey && !e.metaKey) fullscreenBtn.click();
+      }
+      if (quizScreen.classList.contains("hidden")) return;
+
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevQuestion();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        nextQuestion();
+      } else if (["1", "2", "3", "4"].includes(e.key)) {
+        selectOption(Number(e.key) - 1);
+      } else if ((e.key === "Enter" || e.key === " ") && questionStates[currentIndex].status !== "unanswered") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+  </script>
+</body>
+</html>
